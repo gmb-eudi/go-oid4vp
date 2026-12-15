@@ -3,6 +3,14 @@
 Notable changes to this library, newest first. Versions are git tags; this file is written
 for whoever bumps the dependency.
 
+## v0.0.11
+
+**Requires Go 1.27.5** (was 1.27.4), so a consumer on an older toolchain will not build this version. No source
+change: `github.com/gmb-eudi/go-dcql` v0.0.5, `go-eudi-crypto` v0.0.11, `go-eudi-rpcert` v0.0.9, `go-mdoc` v0.1.5
+(and `go-eudi-trust` v0.1.5 through them), and `lestrrat-go/jwx/v3` v3.5.1: `jwe.Decrypt` refuses an AES-CBC
+ciphertext larger than `jwe.WithCBCBufferSize` (256 MiB by default) before allocating for it, and a `jwt.Serializer`
+with a signing step may be shared between goroutines. The remaining dependency graph is refreshed.
+
 ## v0.0.10
 
 **Requires Go 1.27.4** (was 1.27.2), so a consumer on an older toolchain will not build this version. No source change: every exported symbol, signature and behaviour is as in v0.0.9.
